@@ -29,9 +29,14 @@
      automatically (folder is read live from your repo).
      建一个名为 gallery 的文件夹（ lowercase 小写），把活动照片丢进去。
      在 GitHub Pages 上传一次，之后每次上传新照片都会自动出现在网站！
-     Locally (double-click open) numbered names work best:
-     本地打开时建议用编号命名:
+     Locally (double-click open) photos MUST be numbered — browsers
+     cannot list folder contents. 本地打开时必须用编号命名:
        gallery/gallery1.jpg … gallery/gallery24.jpg  (jpg/jpeg/png/webp)
+     Any other filename needs the online (GitHub Pages) version.
+     其他文件名请用 GitHub Pages 在线版。
+     NOTE: iPhone HEIC photos can't display in any browser — convert
+     to JPG first (Settings → Camera → Formats → Most Compatible).
+     HEIC 照片浏览器无法显示，请先转 JPG。
      HERO / ABOUT 两张主图 (next to this HTML file 和网页放一起):
        hero1.jpg     -> big photo at the top 顶部大图
        about1.jpg    -> photo in "About" section 关于我们配图
@@ -447,6 +452,27 @@ section{scroll-margin-top:110px;position:relative}
 .gal-guide p{font-size:13.5px;color:var(--ink-soft);line-height:1.75}
 .gal-guide p b{color:var(--ink)}
 .gal-guide code{background:var(--cream-2);border:1.5px solid var(--line);border-radius:8px;padding:1px 8px;font-size:12px;font-weight:700;color:var(--coral-deep)}
+/* guide text block + format chips 指南文字与格式标签 */
+.gal-guide{align-items:flex-start}
+.gal-guide-txt{flex:1;min-width:0;display:grid;gap:10px}
+.gg-fmt .fmt{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;border-radius:999px;padding:1px 10px;line-height:1.7;margin-right:4px;vertical-align:middle}
+.fmt.ok{background:#E2F7EF;color:var(--mint-deep);border:1.5px solid #BCE8D8}
+.fmt.no{background:#FFE9E6;color:var(--coral-deep);border:1.5px dashed #FFC9BE}
+.gg-note{display:block;font-size:11.5px;font-weight:700;color:#B7A08A;margin-top:4px}
+/* HEIC warning strip (inserted by JS) HEIC 提醒条 */
+.gal-heic{
+  display:flex;gap:14px;align-items:center;
+  background:#FFF6F4;border:2px dashed #FFC9BE;border-radius:22px;
+  padding:16px 20px;margin:-24px 0 38px;position:relative;z-index:2;
+  box-shadow:var(--shadow);
+}
+.gal-heic svg{flex:none;width:44px;height:44px;padding:11px;border-radius:14px;background:var(--coral);color:#fff;transform:rotate(4deg)}
+.gal-heic p{font-size:13px;color:var(--ink-soft);line-height:1.7}
+.gal-heic p b{color:var(--coral-deep)}
+@media (max-width:720px){
+  .gal-heic{padding:12px 14px;gap:10px;margin:-14px 0 26px}
+  .gal-heic svg{width:36px;height:36px;padding:9px;border-radius:11px}
+}
 .gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 22px;position:relative;z-index:2}
 .gal-grid .photo-slot{
   position:relative;background:var(--card);border-radius:16px;
@@ -935,7 +961,9 @@ section{scroll-margin-top:110px;position:relative}
     </div>
 
     <div class="hero-visual reveal in" data-d="1">
-      <!-- [EDIT PHOTOS] Put hero1.jpg next to this file and it shows here automatically.
+      <!-- [EDIT PHOTOS] Put hero1.jpg next to this file and it shows here
+           automatically (.png/.webp and UPPER-case .JPG are tried too;
+           iPhone HEIC is NOT displayable — convert to JPG first).
            手动方法 manual method: delete the .slot-empty div below and write
            <img class="slot-img" src="your-photo.jpg" alt="KPC"> inside .photo-slot -->
       <div class="hero-frame">
@@ -1146,30 +1174,38 @@ section{scroll-margin-top:110px;position:relative}
     </div>
 
     <!-- [EDIT PHOTOS] HOW TO ADD PHOTOS 如何放照片:
-         AUTO 自动 (recommended 推荐):
-           1. Create a folder named "gallery" next to this HTML file (or in
-              your GitHub repo — same name, lowercase).
-              在这个网页旁边（或 GitHub 仓库里）建一个名为 gallery 的文件夹。
-           2. Drop your event photos inside — ANY filename works on GitHub
-              Pages (the site reads the folder live). They appear
-              automatically after refresh / rebuild (~1 min).
-              把活动照片放进去 — GitHub Pages 上文件名随意，上传后自动显示！
-           3. Locally (double-click the file) numbered names work best:
-              gallery/gallery1.jpg … gallery/gallery24.jpg
-              本地打开时建议用编号：gallery/gallery1.jpg … 24
-         MANUAL 手动: copy one tile structure below, give it class
-         "photo-slot has-img" and put <img class="slot-img" src="…" alt="KPC">
-         plus a <span class="slot-cap">说明</span> inside. -->
+         ONLINE 在线 (GitHub Pages): photos go in the "gallery/" folder of your
+         repo — ANY filename works, the folder is read live. Photos lying in
+         the repo ROOT (next to index.html) are picked up too — except
+         hero1.jpg / about1.jpg, which are reserved for the two big slots.
+         在线版：照片放 gallery 文件夹（文件名随意）；放在 index.html 旁边的
+         也会自动进相册（hero1/about1 除外，它们是顶部两张大图）。
+         OFFLINE 本地 (double-click): browsers cannot list folder contents,
+         so photos must be NUMBERED — gallery/gallery1.jpg … gallery24.jpg
+         or gallery1.jpg … gallery24.jpg next to this file
+         (jpg/jpeg/png/webp; photo/img/pic + number also tried).
+         本地双击打开时浏览器无法读取文件列表，必须用编号命名。 -->
     <div class="gal-guide reveal">
       <svg aria-hidden="true"><use href="#i-cam"/></svg>
-      <p>
-        <b>How to add photos 如何放照片:</b> Drop your event photos into the
-        <b><code>gallery/</code> folder</b> (in your GitHub repo or next to this file) —
-        <b>any filename works</b>, they show up automatically! Filenames become captions;
-        add <code>1-</code> <code>2-</code> prefixes to control the order.<br>
-        把活动照片<b>放进 <code>gallery/</code> 文件夹</b>（GitHub 仓库里，或网页旁边），
-        <b>文件名随意</b>，自动显示！文件名会变成照片说明；想排顺序可在文件名前加 <code>1-</code> <code>2-</code>。
-      </p>
+      <div class="gal-guide-txt">
+        <p>
+          <b>Online 在线 (GitHub Pages):</b> drop photos into the <b><code>gallery/</code> folder</b> —
+          <b>any filename</b> works; photos next to <code>index.html</code> are picked up too.
+          照片放进 <code>gallery/</code> 文件夹，<b>文件名随意</b>；放在 index.html 旁边的也会自动进相册。
+        </p>
+        <p>
+          <b>Offline 本地 (double-click this file):</b> browsers can't list folders, so photos
+          must be numbered — <code>gallery1.jpg</code> → <code>gallery24.jpg</code> (or the same names
+          inside a <code>gallery/</code> folder).
+          本地打开时必须改成编号 <code>gallery1.jpg</code> … <code>gallery24.jpg</code>，其他名字探测不到。
+        </p>
+        <p class="gg-fmt">
+          <b>Formats 格式:</b>
+          <span class="fmt ok">JPG</span><span class="fmt ok">JPEG</span><span class="fmt ok">PNG</span><span class="fmt ok">WEBP</span>
+          <span class="fmt no">HEIC ✕</span>
+          <span class="gg-note">iPhone photos must be converted to JPG first · iPhone 照片要先转 JPG</span>
+        </p>
+      </div>
     </div>
 
     <div class="gal-grid">
@@ -1180,7 +1216,7 @@ section{scroll-margin-top:110px;position:relative}
           <svg class="slot-ico" aria-hidden="true"><use href="#i-cam"/></svg>
           <strong class="slot-label">Event Photos<em>活动照片</em></strong>
           <code class="slot-file">gallery/</code>
-          <span class="slot-hint">把活动照片放进 gallery 文件夹 · drop photos into the gallery folder</span>
+          <span class="slot-hint">Online: any filename · 在线版文件名随意</span>
         </div>
       </div>
       <div class="photo-slot gal-ph reveal" data-d="1">
@@ -1188,9 +1224,9 @@ section{scroll-margin-top:110px;position:relative}
         <div class="slot-empty">
           <span class="slot-num">02</span>
           <svg class="slot-ico" aria-hidden="true"><use href="#i-cam"/></svg>
-          <strong class="slot-label">Any Filename<em>文件名随意</em></strong>
-          <code class="slot-file">gallery/IMG_1234.jpg</code>
-          <span class="slot-hint">上传后自动显示 · upload once, shows automatically</span>
+          <strong class="slot-label">Numbered Names<em>编号命名</em></strong>
+          <code class="slot-file">gallery1.jpg</code>
+          <span class="slot-hint">Offline double-click mode · 本地打开请用编号 gallery1 → gallery24</span>
         </div>
       </div>
       <div class="photo-slot gal-ph reveal" data-d="2">
@@ -1199,8 +1235,8 @@ section{scroll-margin-top:110px;position:relative}
           <span class="slot-num">03</span>
           <svg class="slot-ico" aria-hidden="true"><use href="#i-cam"/></svg>
           <strong class="slot-label">Auto Captions<em>自动说明文字</em></strong>
-          <code class="slot-file">gallery/1-决赛日.jpg</code>
-          <span class="slot-hint">文件名 = 照片说明 · filename becomes the caption</span>
+          <code class="slot-file">1-决赛日.jpg</code>
+          <span class="slot-hint">filename becomes the caption · 文件名 = 照片说明</span>
         </div>
       </div>
     </div>
@@ -1608,9 +1644,9 @@ section{scroll-margin-top:110px;position:relative}
   });
 
   /* ---------- photo auto-detect 照片自动加载 ----------
-     Looks for hero1 / about1 / gallery1-6 in the same folder,
-     trying .jpg .jpeg .png .webp — drops them in automatically. */
-  var EXTS = ['jpg', 'jpeg', 'png', 'webp'];
+     Looks for hero1 / about1 next to this file, trying .jpg .jpeg .png
+     .webp first, then UPPER-case (.JPG etc. — some cameras save that). */
+  var EXTS = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP'];
   $$('.photo-slot').forEach(function (slot) {
     var base = slot.getAttribute('data-photo');
     if (!base) return;
@@ -1684,13 +1720,20 @@ section{scroll-margin-top:110px;position:relative}
      Photos dropped into the "gallery/" folder show up automatically:
        1) On GitHub Pages (*.github.io) the folder listing is read live
           from your GitHub repo via the GitHub API — ANY filename works,
-          no renaming needed. Upload once, done!
-          在 GitHub Pages 上会实时读取仓库的 gallery 文件夹，
-          文件名随意，上传一次就自动显示！
+          no renaming needed. Upload once, done! If gallery/ is empty or
+          missing, photos lying in the REPO ROOT (next to index.html)
+          are used instead — hero1 / about1 are reserved for their own
+          slots. HEIC files are counted and a warning strip appears:
+          browsers can't display iPhone HEIC.
+          在线版实时读取仓库的 gallery 文件夹，文件名随意；gallery 没有
+          照片时自动改读仓库根目录（hero1/about1 除外）。发现 HEIC
+          照片时会在相册上方显示转换提醒。
        2) If that fails: jsDelivr mirror → locally cached copy.
-       3) Offline / opened as a local file: probes gallery/gallery1.jpg
-          … gallery24.jpg (jpg/jpeg/png/webp) and gallery1.jpg … in the
-          same folder. 本地打开时自动探测编号照片。
+       3) Offline / opened as a local file: browsers cannot list folder
+          contents, so photos must be NUMBERED — probes
+          gallery/gallery1.jpg … gallery24.jpg and gallery1.jpg … in
+          the same folder (photo/img/pic + number also tried locally).
+          本地打开时必须编号命名，自动探测编号照片。
      [EDIT GALLERY] If you host on a CUSTOM DOMAIN (not *.github.io),
      set GITHUB_REPO to 'your-username/your-repo' below. 使用自定义域名
      时，把下面 GITHUB_REPO 填成 '用户名/仓库名'。 */
@@ -1701,6 +1744,9 @@ section{scroll-margin-top:110px;position:relative}
   var GALLERY_CACHE_KEY = 'kpc-gallery-cache-v1';
   var GALLERY_CACHE_HRS = 168;   /* 7 days 备用缓存有效期 */
   var GAL_IMG_RE = /\.(jpe?g|png|webp|gif|avif|bmp)$/i;
+  var GAL_HEIC_RE = /\.(heic|heif)$/i;      /* iPhone HEIC — browsers can't show it */
+  var GAL_RESERVED_RE = /^(hero1|about1)\.(?:jpe?g|png|webp|gif|avif|bmp)$/i;  /* root slot photos, not gallery */
+  var GAL_HEIC_N = 0;                       /* HEIC files spotted in the listing */
   var GAL_PRESET = ['01 · Group Photo 大合照', '02 · Action Shot 激战瞬间',
     '03 · Fun & Laughs 欢笑时刻', '04 · First Timers 新手初体验',
     '05 · Makan Time 美食时间', '06 · Our Crew 社区伙伴'];
@@ -1762,39 +1808,95 @@ section{scroll-margin-top:110px;position:relative}
       grid.appendChild(tile);
     });
   }
+  /* HEIC warning strip (shown when the repo listing contains iPhone HEIC
+     photos — browsers can't display them) HEIC 提醒条 */
+  function galHeicNote() {
+    if (!GAL_HEIC_N) return;
+    var guide = $('.gal-guide');
+    if (!guide || $('.gal-heic')) return;
+    var n = document.createElement('div');
+    n.className = 'gal-heic';
+    n.innerHTML = '<svg aria-hidden="true"><use href="#i-cam"/></svg><p>' +
+      '<b>' + GAL_HEIC_N + ' HEIC photo' + (GAL_HEIC_N > 1 ? 's' : '') + " can't display.</b> " +
+      'iPhone photos must be converted to JPG first (Settings → Camera → Formats → Most Compatible), then re-uploaded.' +
+      '<br><b>有 ' + GAL_HEIC_N + ' 张 HEIC 照片无法显示。</b>' +
+      'iPhone 照片要先转成 JPG（设置 → 相机 → 格式 → 兼容性最佳），再重新上传。</p>';
+    guide.parentNode.insertBefore(n, guide.nextSibling);
+  }
   function galCacheSave(list) {
+    /* file:// shares localStorage across ALL local copies in a browser —
+       never cache there (the probe is local + instant anyway) */
+    if (location.protocol === 'file:') return;
     try { localStorage.setItem(GALLERY_CACHE_KEY, JSON.stringify({ t: Date.now(), list: list })); } catch (e) {}
   }
   function galCacheLoad() {
+    if (location.protocol === 'file:') return null;
     try {
       var s = JSON.parse(localStorage.getItem(GALLERY_CACHE_KEY) || 'null');
       if (s && s.list && Date.now() - s.t < GALLERY_CACHE_HRS * 3600000) return s.list;
     } catch (e) {}
     return null;
   }
-  function galFromApi(repo) {
-    return fetch('https://api.github.com/repos/' + repo + '/contents/' + GALLERY_DIR, { headers: { Accept: 'application/vnd.github+json' } })
-      .then(function (r) { if (!r.ok) throw new Error('api ' + r.status); return r.json(); })
+  function ghList(repo, dir) {
+    return fetch('https://api.github.com/repos/' + repo + '/contents/' + dir, { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) {
+        if (r.status === 404) return [];   /* folder not created yet 文件夹还没建 */
+        if (!r.ok) throw new Error('api ' + r.status);
+        return r.json();
+      })
       .then(function (arr) {
-        if (!Array.isArray(arr)) throw new Error('bad');
-        return arr.filter(function (f) { return f.type === 'file' && GAL_IMG_RE.test(f.name); })
-                  .map(function (f) { return { name: f.name, url: f.download_url }; });
+        return Array.isArray(arr) ? arr.filter(function (f) { return f.type === 'file'; }) : [];
+      });
+  }
+  /* from a listing, keep displayable images; count HEIC; skip reserved root names */
+  function galPick(files, skipReserved) {
+    var out = [];
+    files.forEach(function (f) {
+      if (GAL_HEIC_RE.test(f.name)) { GAL_HEIC_N++; return; }
+      if (!GAL_IMG_RE.test(f.name)) return;
+      if (skipReserved && GAL_RESERVED_RE.test(f.name)) return;
+      out.push(f);
+    });
+    return out;
+  }
+  function galFromApi(repo) {
+    return ghList(repo, GALLERY_DIR)
+      .then(function (files) {
+        var norm = files.map(function (f) { return { name: f.name, url: f.download_url }; });
+        var imgs = galPick(norm, false);
+        if (imgs.length) return imgs;
+        /* gallery/ empty or missing → use photos in the REPO ROOT
+           gallery 文件夹没照片时，自动改读仓库根目录（index.html 旁边） */
+        return ghList(repo, '').then(function (root) {
+          return galPick(root.map(function (f) { return { name: f.name, url: f.download_url }; }), true);
+        });
       });
   }
   function galFromCdn(repo, branch) {
     return fetch('https://data.jsdelivr.com/v1/packages/gh/' + repo + '@' + branch + '?structure=flat')
       .then(function (r) { if (!r.ok) throw new Error('cdn ' + r.status); return r.json(); })
       .then(function (d) {
-        return (d && d.files ? d.files : []).map(function (f) { return f.name.charAt(0) === '/' ? f.name.slice(1) : f.name; })
-          .filter(function (p) { return p.indexOf(GALLERY_DIR + '/') === 0 && GAL_IMG_RE.test(p); })
-          .map(function (p) {
-            return { name: p.split('/').pop(), url: 'https://cdn.jsdelivr.net/gh/' + repo + '@' + branch + '/' + p.split('/').map(encodeURIComponent).join('/') };
-          });
+        var paths = (d && d.files ? d.files : []).map(function (f) { return f.name.charAt(0) === '/' ? f.name.slice(1) : f.name; });
+        var toUrl = function (p) {
+          return { name: p.split('/').pop(), url: 'https://cdn.jsdelivr.net/gh/' + repo + '@' + branch + '/' + p.split('/').map(encodeURIComponent).join('/') };
+        };
+        var inGal = galPick(paths.filter(function (p) { return p.indexOf(GALLERY_DIR + '/') === 0; }).map(toUrl), false);
+        if (inGal.length) return inGal;
+        /* gallery/ empty → repo ROOT photos (not inside subfolders) 根目录照片 */
+        return galPick(paths.filter(function (p) { return p.indexOf('/') === -1; }).map(toUrl), true);
       });
   }
   function galProbe(cb) {
     var exts = ['jpg', 'jpeg', 'png', 'webp'];
     var prefixes = [GALLERY_DIR + '/gallery', 'gallery'];
+    if (location.protocol === 'file:') {
+      /* local double-click: more name guesses cost nothing on disk —
+         also try photo/img/pic + number and UPPER-case extensions
+         本地多试几种命名和大小写扩展名 */
+      exts = exts.concat(['JPG', 'JPEG', 'PNG', 'WEBP']);
+      prefixes = [GALLERY_DIR + '/gallery', GALLERY_DIR + '/photo', GALLERY_DIR + '/img', GALLERY_DIR + '/pic',
+                  'gallery', 'photo', 'img', 'pic'];
+    }
     var cands = [], n, p, e;
     for (n = 1; n <= GALLERY_PROBE_MAX; n++)
       for (p = 0; p < prefixes.length; p++)
@@ -1805,7 +1907,7 @@ section{scroll-margin-top:110px;position:relative}
     cands.forEach(function (c) {
       var im = new Image();
       function doneOne() { if (--left === 0) finish(); }
-      im.onload = function () { found.push({ n: c.n, name: 'gallery' + c.n + '.jpg', url: c.url }); doneOne(); };
+      im.onload = function () { found.push({ n: c.n, name: c.url.split('/').pop(), url: c.url }); doneOne(); };
       im.onerror = doneOne;
       im.src = c.url;
     });
@@ -1830,6 +1932,7 @@ section{scroll-margin-top:110px;position:relative}
         if (list && list.length) {
           galRender(galDecorate(list));
           galCacheSave(list);
+          galHeicNote();
           return;
         }
         galProbe(function (probed) {
