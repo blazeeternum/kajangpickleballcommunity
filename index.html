@@ -463,14 +463,14 @@ section{scroll-margin-top:110px;position:relative}
 .gal-heic{
   display:flex;gap:14px;align-items:center;
   background:#FFF6F4;border:2px dashed #FFC9BE;border-radius:22px;
-  padding:16px 20px;margin:-24px 0 38px;position:relative;z-index:2;
+  padding:16px 20px;margin:0 0 30px;position:relative;z-index:2;
   box-shadow:var(--shadow);
 }
 .gal-heic svg{flex:none;width:44px;height:44px;padding:11px;border-radius:14px;background:var(--coral);color:#fff;transform:rotate(4deg)}
 .gal-heic p{font-size:13px;color:var(--ink-soft);line-height:1.7}
 .gal-heic p b{color:var(--coral-deep)}
 @media (max-width:720px){
-  .gal-heic{padding:12px 14px;gap:10px;margin:-14px 0 26px}
+  .gal-heic{padding:12px 14px;gap:10px;margin:0 0 22px}
   .gal-heic svg{width:36px;height:36px;padding:9px;border-radius:11px}
 }
 .gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 22px;position:relative;z-index:2}
@@ -1185,29 +1185,6 @@ section{scroll-margin-top:110px;position:relative}
          or gallery1.jpg … gallery24.jpg next to this file
          (jpg/jpeg/png/webp; photo/img/pic + number also tried).
          本地双击打开时浏览器无法读取文件列表，必须用编号命名。 -->
-    <div class="gal-guide reveal">
-      <svg aria-hidden="true"><use href="#i-cam"/></svg>
-      <div class="gal-guide-txt">
-        <p>
-          <b>Online 在线 (GitHub Pages):</b> drop photos into the <b><code>gallery/</code> folder</b> —
-          <b>any filename</b> works; photos next to <code>index.html</code> are picked up too.
-          照片放进 <code>gallery/</code> 文件夹，<b>文件名随意</b>；放在 index.html 旁边的也会自动进相册。
-        </p>
-        <p>
-          <b>Offline 本地 (double-click this file):</b> browsers can't list folders, so photos
-          must be numbered — <code>gallery1.jpg</code> → <code>gallery24.jpg</code> (or the same names
-          inside a <code>gallery/</code> folder).
-          本地打开时必须改成编号 <code>gallery1.jpg</code> … <code>gallery24.jpg</code>，其他名字探测不到。
-        </p>
-        <p class="gg-fmt">
-          <b>Formats 格式:</b>
-          <span class="fmt ok">JPG</span><span class="fmt ok">JPEG</span><span class="fmt ok">PNG</span><span class="fmt ok">WEBP</span>
-          <span class="fmt no">HEIC ✕</span>
-          <span class="gg-note">iPhone photos must be converted to JPG first · iPhone 照片要先转 JPG</span>
-        </p>
-      </div>
-    </div>
-
     <div class="gal-grid">
       <div class="photo-slot gal-ph reveal">
         <i class="tape" aria-hidden="true"></i>
@@ -1812,7 +1789,7 @@ section{scroll-margin-top:110px;position:relative}
      photos — browsers can't display them) HEIC 提醒条 */
   function galHeicNote() {
     if (!GAL_HEIC_N) return;
-    var guide = $('.gal-guide');
+    var guide = $('.gal-grid');
     if (!guide || $('.gal-heic')) return;
     var n = document.createElement('div');
     n.className = 'gal-heic';
@@ -1821,7 +1798,7 @@ section{scroll-margin-top:110px;position:relative}
       'iPhone photos must be converted to JPG first (Settings → Camera → Formats → Most Compatible), then re-uploaded.' +
       '<br><b>有 ' + GAL_HEIC_N + ' 张 HEIC 照片无法显示。</b>' +
       'iPhone 照片要先转成 JPG（设置 → 相机 → 格式 → 兼容性最佳），再重新上传。</p>';
-    guide.parentNode.insertBefore(n, guide.nextSibling);
+    guide.parentNode.insertBefore(n, guide);
   }
   function galCacheSave(list) {
     /* file:// shares localStorage across ALL local copies in a browser —
