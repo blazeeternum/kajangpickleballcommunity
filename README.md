@@ -11,7 +11,8 @@ This README explains how to add photos to the website.
 
 | File / Folder | What it is 说明 |
 |---|---|
-| `index.html` | The website (everything is inside this one file) 网站本体 |
+| `index.html` | The main website. The Gallery section shows only the **first 3 photos** 首页，相册只显示前3张 |
+| `gallery.html` | The **full gallery page** with ALL photos (opened by the "View all photos" button) 全部照片页面 |
 | `gallery/` | Folder for the **Gallery** photos 相册照片放这里 |
 | `hero1.jpg` (or `.png`) | Big photo at the **top** of the website 顶部大图 |
 | `about1.jpg` (or `.png`) | Photo in the **About** section 关于我们配图 |
@@ -32,6 +33,19 @@ This README explains how to add photos to the website.
   Compress at https://squoosh.app or https://tinypng.com
 - Filenames must be **lowercase, no spaces, no special characters**.
   文件名用**小写、不要空格、不要特殊符号**。
+
+---
+
+## 2b. Two gallery pages 两个相册页面
+
+- **Home page (`index.html`)** shows only the first **3** photos (`gallery1`, `gallery2`, `gallery3`), then a **View all photos 查看全部照片** button.
+  首页只显示前 3 张，然后有「查看全部照片」按钮。
+- **Gallery page (`gallery.html`)** shows **all** photos (up to 24 numbered, or up to 60 with any filename).
+  相册页显示全部照片。
+- You upload photos to the same `gallery` folder. Nothing else to change.
+  照片还是上传到同一个 `gallery` 文件夹，不用改别的。
+- Upload **both** `index.html` and `gallery.html` to the main level of your repo.
+  `index.html` 和 `gallery.html` 两个文件都要上传到仓库主目录。
 
 ---
 
@@ -130,5 +144,5 @@ After editing, click **Commit changes**.
 
 - Do not put photos with spaces or capital letters in the name.
 - Do not upload `.heic` files.
-- Do not rename `index.html` (the website needs this exact name).
+- Do not rename `index.html` or `gallery.html` (the website needs these exact names, and they must stay in the same place).
 - Do not delete the `gallery` folder.

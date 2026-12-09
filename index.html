@@ -473,6 +473,7 @@ section{scroll-margin-top:110px;position:relative}
   .gal-heic{padding:12px 14px;gap:10px;margin:0 0 22px}
   .gal-heic svg{width:36px;height:36px;padding:9px;border-radius:11px}
 }
+.gal-more{text-align:center;margin-top:44px}
 .gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 22px;position:relative;z-index:2}
 .gal-grid .photo-slot{
   position:relative;background:var(--card);border-radius:16px;
@@ -1217,6 +1218,7 @@ section{scroll-margin-top:110px;position:relative}
         </div>
       </div>
     </div>
+    <div class="gal-more reveal"><a class="btn btn-coral" href="gallery.html">View all photos 查看全部照片 →</a></div>
   </div>
 </section>
 
@@ -1716,8 +1718,8 @@ section{scroll-margin-top:110px;position:relative}
      时，把下面 GITHUB_REPO 填成 '用户名/仓库名'。 */
   var GITHUB_REPO = '';
   var GALLERY_DIR = 'gallery';
-  var GALLERY_PROBE_MAX = 24;
-  var GALLERY_MAX = 60;
+  var GALLERY_PROBE_MAX = 3;    /* home page: only gallery1–3 are probed 首页只探测前3张 */
+  var GALLERY_MAX = 3;          /* home page shows 3 photos; the rest live in gallery.html 首页只显示3张，其余在 gallery.html */
   var GALLERY_CACHE_KEY = 'kpc-gallery-cache-v1';
   var GALLERY_CACHE_HRS = 168;   /* 7 days 备用缓存有效期 */
   var GAL_IMG_RE = /\.(jpe?g|png|webp|gif|avif|bmp)$/i;
@@ -1779,7 +1781,7 @@ section{scroll-margin-top:110px;position:relative}
       img.loading = 'lazy';
       var cap = document.createElement('span');
       cap.className = 'slot-cap';
-      cap.textContent = f.cap + ' · Click to enlarge 点击放大';
+      cap.textContent = 'Click to enlarge';
       tile.appendChild(tape); tile.appendChild(num);
       tile.appendChild(img); tile.appendChild(cap);
       grid.appendChild(tile);
